@@ -5,7 +5,7 @@ public class Enseignant extends Personne {
 
     public Enseignant(String nom, String email, String numeroSomme) {
         super(nom, email);
-        if (numeroSomme==null || numeroSomme.isEmpty()) {
+        if (numeroSomme==null || numeroSomme.trim().isEmpty()) {
             throw new IllegalArgumentException("Le numéro de somme ne peut pas être vide");
         }
         this.numeroSomme = numeroSomme;
@@ -13,6 +13,6 @@ public class Enseignant extends Personne {
 
     @Override
     public String role() {
-        return "Enseignant";
+        return "ENSEIGNANT";
     }
 }
