@@ -22,6 +22,7 @@ public class Registre <T extends Identifiable> {
         }
         // Vérifier que l'élément n'existe pas déjà dans le registre en comparant les identifiants
         for (T t : elements) {
+            if (t==null) break; // Arrete la boucle si on atteint une case vide, car les éléments sont ajoutés de manière séquentielle
             if (element.identifiant().equals(t.identifiant())) {
                 throw new IllegalArgumentException("Un élément avec le même identifiant existe déjà dans le registre");
             }
